@@ -84,7 +84,7 @@ def extract_text_from_pdf(file_path: str) -> str:
             text += page.extract_text() or ""
     return text
 
-def extract_text_from_docx(file_path: str) -> str:
+def extract_text_from_docs(file_path: str) -> str:
     """Extract text from DOCX file."""
     from docx import Document
     doc = Document(file_path)
@@ -107,7 +107,7 @@ def extract_text(file_path: str) -> str:
     ext = Path(file_path).suffix.lower()
     extractors = {
         ".pdf": extract_text_from_pdf,
-        ".docx": extract_text_from_docx,
+        ".docx": extract_text_from_docs,
         ".txt": extract_text_from_txt,
         ".png": extract_text_from_image,
         ".jpg": extract_text_from_image,
